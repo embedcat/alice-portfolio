@@ -30,7 +30,7 @@ params:
   socials:
     - name: 'Написать на почту'
       icon: 'far fa-envelope fa-lg'
-      url: 'mailto:alisadesign2020@gmail.com'
+      url: 'mailto:nastyasmolova1990@gmail.com'
     - name: 'Instagram'
       icon: 'fab fa-instagram fa-lg'
       url: 'https://www.instagram.com/anastasiiasmolova1990'

@@ -15,7 +15,7 @@ hideDate: true
 
 ## Электронная почта
 
-[alisadesign2020@gmail.com](mailto:alisadesign2020@gmail.com)
+[nastyasmolova1990@gmail.com](mailto:nastyasmolova1990@gmail.com)
 
 ## Социальные сети и резюме
 
