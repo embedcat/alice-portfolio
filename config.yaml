@@ -31,7 +31,7 @@ params:
     - name: 'Написать на почту'
       icon: 'far fa-envelope fa-lg'
       url: 'mailto:nastyasmolova1990@gmail.com'
-    - name: 'Instagram'
+    - name: 'Inst'
       icon: 'fab fa-instagram fa-lg'
       url: 'https://www.instagram.com/anastasiiasmolova1990'
     - name: 'Резюме на hh.ru'
@@ -45,7 +45,15 @@ params:
   bypassWelcomePage: true # redirects "/" to "homepage" when it's true.
   disableWelcomePageBackground: false # disables the background image on the homepage
   disableRadius: true
-  showImageCaptions: true # подписи из alt под крупными изображениями; false — скрыть
+  showImageCaptions: false # подписи из alt по умолчанию; false — скрыть
+  # Настройки разделов имеют приоритет; удалите строку для наследования общего значения.
+  showImageCaptionsBySection:
+    design: false
+    arts: false
+    graphics: false
+    miniatures: true
+    theater: true
+    archive: false # общая галерея настраивается отдельно
   moveIt: true  # Moves Title and Meta info down, only visible when scroll.
   disableAlwaysResize: false
 

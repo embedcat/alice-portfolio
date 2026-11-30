@@ -1,0 +1,12 @@
+{{/* Section overrides take precedence over the global default, including false.
+     Galleries pass their term; standalone works use their content directory. */}}
+{{ $show := .ctx.Site.Params.showImageCaptions | default false }}
+{{ $section := .section | default "" }}
+{{ if and (not $section) (eq .ctx.Section "work") }}
+    {{ $section = path.Base (path.Clean .ctx.File.Dir) }}
+{{ end }}
+{{ $overrides := .ctx.Site.Params.showImageCaptionsBySection | default dict }}
+{{ if isset $overrides $section }}
+    {{ $show = index $overrides $section }}
+{{ end }}
+{{ return $show }}

@@ -1,6 +1,6 @@
 ---
-title: Спектакль
-alt: "Спектакль"
+title: Шум за сценой
+alt: "Шум за сценой"
 weight: 20
 images:
 - /images/theater/stage-scenery-1.jpg

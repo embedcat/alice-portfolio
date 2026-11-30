@@ -29,6 +29,7 @@
 | `layouts/partials/footer.html` | В Hugo ≥ 0.146 удалён внутренний шаблон `_internal/google_analytics_async.html` — строка убрана (иначе сборка падает) |
 | `layouts/partials/slides/columns.html` | У term-страниц таксономии больше нет `.Params.Title`; имя тега берётся из `.Data.Term` |
 | `layouts/partials/slides/slide.html` | `Image.Exif` → `Image.Meta.Exif`; `alt` из front matter; крупный просмотр 3000px PNG → 2000px WebP; подписи из `alt` через `params.showImageCaptions` |
+| `layouts/partials/slides/slides.html` | Передаёт раздел открытой галереи в слайды для `params.showImageCaptionsBySection` |
 | `layouts/partials/slides/meta.html` | `Image.Exif` → `Image.Meta.Exif` |
 | `layouts/partials/slides/slider.html` | то же + `alt`; превью галереи 1000px PNG → WebP |
 | `layouts/partials/header.html` | `<html lang>`, один `<title>` вместо двух, favicon из логотипа, JSON-LD Person, подключение `assets/css/site.css`, убран нерабочий скрипт FontAwesome |
@@ -105,7 +106,8 @@
 - Раньше эта картинка лежала в `images:` у `home.md` и `about.md` и показывалась только на этих двух страницах.
 
 ### Изображения
-- `params.showImageCaptions: true` в `config.yaml` глобально включает подписи из `alt` под крупными изображениями — в слайдере и на отдельных страницах работ. Значение `false` скрывает подписи. Сам атрибут `alt` сохраняется в обоих режимах; при скрытых подписях изображению доступно больше высоты. Если параметр не задан, подписи скрыты.
+- `params.showImageCaptions: true` в `config.yaml` задаёт общее значение для подписей из `alt` под крупными изображениями — в слайдере и на отдельных страницах работ. Значение `false` скрывает подписи, если раздел не переопределяет настройку. Сам атрибут `alt` сохраняется в обоих режимах; при скрытых подписях изображению доступно больше высоты. Если параметр не задан, общее значение — `false`.
+- `params.showImageCaptionsBySection` переопределяет общее значение для `design`, `arts`, `graphics`, `miniatures`, `theater`, `archive` (булевы `true`/`false`). Отсутствующий ключ наследует `showImageCaptions`. Галерея использует настройку открытого раздела; `archive` настраивается независимо. Отдельная страница работы использует раздел её каталога `content/work/{section}/`. Разрешение настройки — `layouts/partials/helpers/show-image-captions.html`; `false` проверяется через наличие ключа, а не через `default`.
 - Подпись выводится как `<figcaption>` внутри `.slide-figure`. Класс `.has-caption` добавляется слайду только при включённом параметре и непустом `alt`; стили в `assets/css/site.css` оставляют место для текста и навигации.
 - Превью галереи — 1000px WebP q82, крупный просмотр — 2000px WebP q85 (задаётся в оверрайдах `slides/slider.html` и `slides/slide.html`). WebP уменьшает вес сборки; итоговый размер зависит от набора работ.
 - Логотип и favicon генерируются из `assets/images/brand/logo.png` (в `partials/navbar.html` и `partials/header.html`). В `static/` логотипа больше нет.

@@ -2,7 +2,7 @@
      1. Hugo >= 0.155: Image.Exif объявлен deprecated, заменён на Image.Meta.Exif.
      2. Добавлен alt из front matter работы — в теме картинки шли без alt.
      3. Крупный просмотр: 3000px PNG/JPEG -> 2000px WebP (вес сборки).
-     4. Подписи из alt включаются глобально через params.showImageCaptions.
+     4. Подписи из alt: params.showImageCaptions и showImageCaptionsBySection.
      Остальное — копия themes/eternity/layouts/partials/slides/slide.html. */}}
 {{ $imgs := slice }}
 {{ range $i, $image := .ctx.Params.images }}
@@ -13,10 +13,11 @@
 {{ end }}
 
 {{ $includesInfo := false }}
+{{ $showCaptions := partial "helpers/show-image-captions.html" (dict "ctx" .ctx "section" .captionSection) }}
 {{ if or (and (gt (len $imgs) 1) (not .ctx.Params.multipleColumn)) (gt (len .ctx.Content) 0) }}
 	{{ $includesInfo = true }}
 {{ end }}
-<div class="slide{{ if and .ctx.Site.Params.showImageCaptions .ctx.Params.alt }} has-caption{{ end }}" {{ if $includesInfo }} info="true" {{ end }} path="{{ $.ctx.Page.RelPermalink }}">
+<div class="slide{{ if and $showCaptions .ctx.Params.alt }} has-caption{{ end }}" {{ if $includesInfo }} info="true" {{ end }} path="{{ $.ctx.Page.RelPermalink }}">
 	<div>
 		<div class="slide-imgs {{ if not $.disableFullheight }} fullheight {{end}}">
 			<div>
@@ -46,7 +47,7 @@
 						{{ end  }}
 						<figure class="slide-figure{{ if $.ctx.Params.multipleColumn }} column{{ end }}">
 							<img src="{{ $img.RelPermalink }}" alt="{{ $.ctx.Params.alt }}" loading="lazy" width="{{ $img.Width }}" height="{{ $img.Height }}" />
-							{{ if $.ctx.Site.Params.showImageCaptions }}
+							{{ if $showCaptions }}
 								{{ with $.ctx.Params.alt }}
 									<figcaption class="slide-caption">{{ . }}</figcaption>
 								{{ end }}
