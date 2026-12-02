@@ -1,5 +1,5 @@
 ---
-cover: /images/design/abc.png
+cover: /images/design/new-year-card-2026.png
 weight: 10
 cardtext: Игрушки, пазлы, развивающие игры
 title: Дизайн

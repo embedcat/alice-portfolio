@@ -1,5 +1,5 @@
 ---
-cover: /images/theater/alaska-1.jpg
+cover: /images/theater/stage-scenery-1.jpg
 weight: 50
 cardtext: Сценография, декорации и куклы
 title: Театр

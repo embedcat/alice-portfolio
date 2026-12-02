@@ -17,11 +17,27 @@
 				alt="{{ .Site.Params.author }}" />
 			{{ .Content }}
 		</div>
-		<div class="landing-actions">
-			<a class="landing-button" href="/tags/archive/">Смотреть работы</a>
-			{{ with $email }}<a class="landing-button landing-button-ghost" href="{{ . }}">Написать</a>{{ end }}
-		</div>
 	</div>
+
+	<section class="landing-work" aria-labelledby="landing-work-title">
+		<div class="landing-work-grid">
+			{{ range slice "theater" "design" "arts" "graphics" "miniatures" }}
+				{{ with $.Site.GetPage (printf "/tags/%s" .) }}
+					<a class="landing-card" href="{{ .RelPermalink }}">
+						{{ with .Params.cover }}
+							{{ with resources.Get (strings.TrimPrefix "/" .) }}
+								{{ $cover := .Fit "960x960 webp q82" }}
+								<img class="landing-card-image{{ if lt $cover.Width $cover.Height }} landing-card-image-portrait{{ end }}"
+									src="{{ $cover.RelPermalink }}" alt=""
+									width="{{ $cover.Width }}" height="{{ $cover.Height }}" loading="lazy" />
+							{{ end }}
+						{{ end }}
+						<span class="landing-card-title">{{ .Title }}</span>
+					</a>
+				{{ end }}
+			{{ end }}
+		</div>
+	</section>
 
 	<div class="landing-footer">
 		<ul class="landing-contacts">

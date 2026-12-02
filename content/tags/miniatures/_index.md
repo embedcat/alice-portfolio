@@ -1,5 +1,5 @@
 ---
-cover: /images/miniatures/ancient-ruins-side.jpg
+cover: /images/miniatures/microrave-front.jpg
 weight: 40
 cardtext: Макеты, объекты, работа с масштабом
 title: Миниатюра

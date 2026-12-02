@@ -310,18 +310,77 @@ section.section {
     margin-top: 0.5rem;
 }
 
+.landing-work {
+    margin-top: 2rem;
+}
+
+.landing-work h2 {
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
+}
+
+.landing-work-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.landing-card {
+    display: block;
+    grid-column: span 2;
+    margin: 0;
+    background: var(--dark-light);
+    border: 1px solid #393939;
+    color: #eee;
+}
+
+.landing-card:nth-child(-n + 2) {
+    grid-column: span 3;
+}
+
+.landing-card:hover,
+.landing-card:focus-visible {
+    border: 1px solid var(--main-light);
+    color: var(--main-light);
+}
+
+.landing-card:focus-visible {
+    outline: 2px solid var(--main-light);
+    outline-offset: 3px;
+}
+
+.landing-card-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.landing-card:nth-child(-n + 2) .landing-card-image {
+    aspect-ratio: 16 / 9;
+}
+
+.landing-card-image-portrait {
+    object-position: center top;
+}
+
+.landing-card-title {
+    display: block;
+    padding: 0.65rem 0.9rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
 .landing-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+    margin-top: 1.5rem;
 }
 
 .landing-button {
     display: inline-block;
     padding: 0.7rem 1.7rem;
-    background: var(--main);
     border: 1px solid var(--main);
-    color: #fff !important;
+    color: var(--main-light) !important;
     margin-bottom: 0;
 }
 
@@ -330,16 +389,6 @@ section.section {
     border-color: var(--main-light);
     color: var(--dark) !important;
     border-bottom: 1px solid var(--main-light);
-}
-
-.landing-button-ghost {
-    background: transparent;
-    color: var(--main-light) !important;
-}
-
-.landing-button-ghost:hover {
-    background: var(--main-light);
-    color: var(--dark) !important;
 }
 
 .landing-footer {
@@ -382,6 +431,15 @@ section.section {
 
     .landing-name {
         font-size: 1.9rem !important;
+    }
+
+    .landing-work-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .landing-card,
+    .landing-card:nth-child(-n + 2) {
+        grid-column: auto;
     }
 
     .landing-actions {
