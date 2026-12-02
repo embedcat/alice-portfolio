@@ -5,8 +5,16 @@ defaultContentLanguage: 'ru'
 theme: eternity
 enableRobotsTXT: true
 
+module:
+  mounts:
+    - source: assets
+      target: assets
+    # Используем фото главной и для превью ссылки.
+    - source: static/avatar.jpg
+      target: assets/images/brand/avatar.jpg
+
 params:
-  image: /images/design/abc.png # картинка по умолчанию для ссылок в соцсетях
+  image: /images/brand/avatar.jpg # картинка по умолчанию для ссылок в соцсетях
   # логотип берётся из assets/images/brand/logo.png (ресайз в partials/navbar.html)
   subtitle: художник-технолог сцены | художник-сценограф | мультидисциплинарный автор
   sitename: Анастасия Прошкина
@@ -37,13 +45,9 @@ params:
     - name: 'Резюме на hh.ru'
       icon: "far fa-file fa-lg"
       url: 'https://kaluga.hh.ru/resume/78689a34ff08ab96480039ed1f416446714777'
-  # relref на файл content/home.md; публичный URL страницы — /index/ (url: index в front matter)
-  homepage: "/home"
   specialPages:
     - work
     - archive
-  bypassWelcomePage: true # redirects "/" to "homepage" when it's true.
-  disableWelcomePageBackground: false # disables the background image on the homepage
   disableRadius: true
   showImageCaptions: false # подписи из alt по умолчанию; false — скрыть
   # Настройки разделов имеют приоритет; удалите строку для наследования общего значения.
@@ -72,7 +76,7 @@ permalinks:
 menu:
   main:
     - name: главная
-      url: /index/
+      url: /
       weight: 10
     - name: обо мне
       url: /about/

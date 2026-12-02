@@ -14,7 +14,7 @@ description: >
 
 ## Назначение
 Персональный сайт-портфолио **Анастасии Прошкиной** — графического дизайнера и художника-сценографа.
-Заголовок сайта в `config.yaml` — `Анастасия Прошкина`, на страницах (`home.md`, `about.md`) — `Анастасия Олеговна Прошкина`.
+Заголовок сайта и главной — `Анастасия Прошкина`, в резюме (`about.md`) — `Анастасия Олеговна Прошкина`.
 Старая фамилия «Смолова» осталась только в URL Instagram-аккаунта (`anastasiiasmolova1990`) — это реальный хэндл.
 Сайт демонстрирует работы в трёх категориях: дизайн (детские игрушки, пазлы), живопись и графика.
 
@@ -61,10 +61,9 @@ hideDate: true               # Опционально (прячет дату)
 - Пути в `images:` указываются от корня `assets/` без префикса `assets`: файл `assets/images/design/abc.png` → `/images/design/abc.png`
 
 ### Страницы
-- `home.md` — главная-лендинг (`type: landing` → `layouts/landing/single.html`): кто она и чем занимается, кнопки «Смотреть работы» / «Написать», карточки трёх разделов, контакты. Публичный URL `/index/` через `url: index`
+- `_index.md` — главная на `/` (`layouts/index.html`): кто она и чем занимается, кнопки «Смотреть работы» / «Написать», контакты. `aliases: [/index/]` сохраняет старые ссылки через HTML-перенаправление.
 - `about.md` — полное CV/резюме с историей карьеры
 - `tags/{design,arts,graphics,archive}/_index.md` — русские названия разделов (`title` → `h1` и `<title>`), `description`, вводный абзац, а также `cover`/`cardtext`/`weight` для карточек на главной
-- `_index.md` — welcome page (bypassed через `bypassWelcomePage: true`)
 - `404.md` — страница ошибки (`type: nil` → `layouts/nil/single.html`, текст на русском)
 - `work/_index.md` — `build.render: never`, страница `/work/` не публикуется
 
@@ -112,7 +111,7 @@ hideDate: true               # Опционально (прячет дату)
 | `partials/helpers/hidden-menu.html` | `<h1>` с русским названием раздела | было `<p>#Design</p>` при русском меню |
 | `partials/banner.html` | полоса с волнами на всех страницах | картинка была привязана к двум страницам |
 | `_default/single.html` | работы — через `slides/slide.html`, текстовые страницы — только контент | картинка из front matter дублировала полосу в шапке |
-| `landing/single.html` | лендинг главной | раньше главная = имя и фото |
+| `index.html` | лендинг главной на `/` | заменяет welcome-экран и перенаправление темы |
 | `nil/single.html` | 404 на русском | была страница с логотипом Eternity |
 | `robots.txt` | robots со ссылкой на sitemap | `robots.txt` отдавал 404 |
 
@@ -149,16 +148,15 @@ hideDate: true               # Опционально (прячет дату)
 
 | Параметр                       | Значение    | Назначение                           |
 |-------------------------------|-------------|--------------------------------------|
-| `bypassWelcomePage`           | `true`      | Пропуск welcome → redirect на /index |
 | `disableRadius`               | `true`      | Без скруглений на изображениях       |
 | `moveIt`                      | `true`      | Title/meta видны только при скролле  |
 | `disableAlwaysResize`         | `false`     | Всегда ресайзить изображения         |
-| `homepage`                    | `/home`     | **Content-путь** для `relref` (файл `content/home.md`), не URL |
 | `specialPages`                | `work`, `archive` | Спец-страницы (мета в слайдах) |
-| `disableWelcomePageBackground`| `false`     | Фон на welcome-странице включён      |
 | `dontShowSource`              | `true`      | Скрыть ссылку на исходник темы       |
 | `portfolio.columns.desktop.*` | `3` / `6`   | Кол-во колонок (archive = 6)         |
 | `portfolio.columns.mobile.*`  | `1`         | 1 колонка на мобильных               |
+
+Параметры `homepage`, `bypassWelcomePage`, `disableWelcomePageBackground` удалены: welcome-экран заменён корневым лендингом. Логотип ведёт на `.Site.Home.RelPermalink`; меню и подвал отображаются также на главной.
 
 ## CI/CD Pipeline
 
@@ -175,7 +173,7 @@ actions/cache@v6: restore resources/_gen (ресайзнутые картинк�
     ↓
 hugo --minify
     ↓
-Sanity-check build (index.html, index/, about/, >100 файлов)
+Sanity-check build (лендинг index.html, редирект index/, about/, >100 файлов)
     ↓
 rsync -rlpt --checksum --delete по SSH → VPS:/www/alice/public/
 ```
@@ -213,7 +211,7 @@ hugo --minify
 ## Навигация сайта
 
 ```
-главная (/index/)          → home.md (bio + аватар)
+главная (/)                → _index.md (bio + аватар)
 обо мне (/about/)          → about.md (полное CV)
 дизайн (/tags/design/)     → фильтр по тегу design (3 колонки)
 живопись (/tags/arts/)      → фильтр по тегу arts (3 колонки)
@@ -230,4 +228,4 @@ hugo --minify
 4. Неиспользуемые файлы в `assets/images/`: `graphics/zebru.jpg`, `about.png`, `gtd.png`, `banner.png`
 5. Аналитика не настроена (ни Google Analytics, ни Plausible)
 6. Дизайн и искусство лежат в общей галерее вперемешку; кейсов по дизайну (задача → решение → результат) нет
-7. `content/home.md` нельзя переименовывать в `index.md`: в Hugo ≥ 0.123 это делает главную leaf bundle и обрушает весь сайт до 7 страниц
+7. Главная хранится в `content/_index.md`. Не переименовывать в `index.md`: в Hugo ≥ 0.123 это делает главную leaf bundle и исключает остальной контент из страниц

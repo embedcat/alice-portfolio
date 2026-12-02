@@ -6,6 +6,7 @@
      4. Добавлен JSON-LD (schema.org/Person) на главной и «обо мне».
      5. Стили проекта подключаются отдельно (assets/css/site.css) с fingerprint.
      6. Убран нерабочий скрипт FontAwesome (см. комментарий ниже).
+     7. JSON-LD ссылается на корень сайта и выводится объектом JSON.
      В остальном — копия themes/eternity/layouts/partials/header.html. */}}
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale | default .Site.Language.Lang }}">
@@ -52,7 +53,7 @@
 	{{ partial "fonts.html" . }}
 	{{ partial "helpers/plausible" . }}
 
-	{{ if or (eq .RelPermalink "/index/") (eq .RelPermalink "/about/") }}
+	{{ if or .IsHome (eq .RelPermalink "/about/") }}
 		{{ $sameAs := slice }}
 		{{ range .Site.Params.socials }}
 			{{ if not (strings.HasPrefix .url "mailto:") }}
@@ -65,11 +66,11 @@
 			"name" .Site.Params.author
 			"jobTitle" .Site.Params.subtitle
 			"description" .Site.Params.description
-			"url" (absURL "/index/")
+			"url" .Site.Home.Permalink
 			"image" (absURL "avatar.jpg")
 			"sameAs" $sameAs
 		}}
-		<script type="application/ld+json">{{ $person | jsonify }}</script>
+		<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
 	{{ end }}
 </head>
 

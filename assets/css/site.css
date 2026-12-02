@@ -261,7 +261,7 @@ section.section {
     padding-top: var(--banner-gap-bottom);
 }
 
-/* ---- Главная (layouts/landing/single.html) ---- */
+/* ---- Главная (layouts/index.html) ---- */
 
 .landing {
     max-width: 1080px;

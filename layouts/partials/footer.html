@@ -1,10 +1,9 @@
 {{/* Override темы: в Hugo ≥ 0.146 удалён внутренний шаблон
-     "_internal/google_analytics_async.html" (использовался в themes/eternity). */}}
-{{ if not .IsHome }}
-    <footer class="footer">
-        {{ partial "footer_base.html" . }}
-    </footer>
-{{ end }}
+     "_internal/google_analytics_async.html" (использовался в themes/eternity).
+     Подвал виден и на главной: вместо welcome-экрана здесь лендинг. */}}
+<footer class="footer">
+    {{ partial "footer_base.html" . }}
+</footer>
 </body>
 
 {{ template "_internal/google_analytics.html" . }}

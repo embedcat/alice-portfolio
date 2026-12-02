@@ -51,7 +51,9 @@
     {{ $img = $scratch.Get "img" }}
 {{ end }}
 {{ with $img }}
-    {{ $i := .Fill "1200x630 center jpg q85" }}
+    {{/* Для портрета берём верхний кадр, чтобы лицо целиком попадало в превью. */}}
+    {{ $crop := cond (eq (strings.TrimPrefix "/" .Name) "images/brand/avatar.jpg") "top" "center" }}
+    {{ $i := .Fill (printf "1200x630 %s jpg q85" $crop) }}
     <meta itemprop="image" content="{{ $i.Permalink }}" />
     <meta property="og:image" content="{{ $i.Permalink }}" />
     <meta property="og:image:width" content="{{ $i.Width }}" />

@@ -38,7 +38,7 @@
 | `layouts/partials/helpers/hidden-menu.html` | Вместо `<p>#Design</p>` — `<h1>` с русским названием раздела |
 | `layouts/partials/banner.html` | Новый partial: полоса с волнами (`assets/images/about2.png`) под навигацией на всех страницах |
 | `layouts/_default/single.html` | Работы рендерятся через `slides/slide.html` как в теме, текстовые страницы — только контентом (иначе картинка из front matter дублировала полосу в шапке) |
-| `layouts/landing/single.html` | Лендинг главной (`content/home.md`, `type: landing`) |
+| `layouts/index.html` | Лендинг главной на `/` из `content/_index.md` вместо welcome-страницы темы |
 | `layouts/nil/single.html` | Страница 404 на русском вместо логотипа и текста темы |
 | `layouts/robots.txt` | `robots.txt` со ссылкой на sitemap (`enableRobotsTXT: true`) |
 
@@ -55,16 +55,18 @@
 - Тег `archive` добавляется ко всем работам (общая галерея).
 
 ### Главная и страницы разделов
-- `content/home.md` — лендинг (`type: landing` → `layouts/landing/single.html`): фото, имя, направления практики, кнопки «Смотреть работы» и «Написать», контакты. Текст берётся из тела файла, имя и подзаголовок — из `params.author` и `params.subtitle`. Карточки разделов и врезка «обо мне» удалены из шаблона; оставшиеся поля `aboutteaser`, `cover`, `cardtext`, `weight` сейчас им не используются.
+- `content/_index.md` — главная на `/` (`layouts/index.html`): фото, имя, направления практики, кнопки «Смотреть работы» и «Написать», контакты. Текст берётся из тела файла, имя и подзаголовок — из `params.author` и `params.subtitle`. Карточки разделов и врезка «обо мне» удалены из шаблона; оставшиеся поля `aboutteaser`, `cover`, `cardtext`, `weight` сейчас им не используются.
 - Разделы — term-страницы таксономии: `content/tags/{design,arts,graphics,miniatures,theater,archive}/_index.md`. Задают русский `title` (он же `h1` и `<title>`), `description`, вводный абзац над галереей.
 - `content/contacts.md` — отдельная страница `/contacts/` с почтой, Instagram и ссылкой на резюме; добавлена в главное меню. Ссылки в её теле заданы вручную: при изменении контактов сверяйте их с `params.socials` в `config.yaml`.
 - `content/work/_index.md` не рендерится (`build.render: never`): страница `/work/` дублировала галерею, а раньше показывала демо-текст темы Eternity.
 
-### Главная страница — `content/home.md`, не `index.md`
-- Файл главной — `content/home.md` с `url: index`, публичный адрес остаётся `/index/`.
+### Главная страница — `content/_index.md`, не `index.md`
+- Файл главной — `content/_index.md`, публичный адрес — `/`. Корневой шаблон `layouts/index.html` выводит лендинг без перенаправления.
 - **Нельзя** класть его как `content/index.md`: начиная с Hugo 0.123 файл `index.*` в корне `content/` превращает домашнюю страницу в leaf bundle, и весь остальной контент (работы и текстовые страницы) перестаёт считаться страницами.
-- `params.homepage: "/home"` — это **content-путь** для `relref` (тема резолвит его в `layouts/index.html` и `partials/navbar.html`), а не URL. Переименуете файл — поправьте и этот параметр, иначе сборка упадёт с `REF_NOT_FOUND`.
-- Меняете `config.yaml` (homepage/menu) и `content/home.md` — коммитьте одним коммитом, иначе продакшен отдаст 404 на `/index/`.
+- Старый адрес `/index/` сохранён через `aliases` в `content/_index.md`: Hugo генерирует HTML-перенаправление на `/`.
+- Логотип и ссылка на главную в 404 используют `.Site.Home.RelPermalink`; пункт меню ведёт на `/`. Меню и подвал видны также на главной.
+- Параметры темы `homepage`, `bypassWelcomePage`, `disableWelcomePageBackground` удалены: welcome-экран больше не используется.
+- Изменения шаблонов, контента и меню коммитьте вместе, чтобы ссылки и страницы оставались согласованными.
 
 ### Файловые соглашения
 - Изображения работ хранятся в `assets/images/{category}/` (Hugo Pipes, ресайз).
@@ -79,7 +81,7 @@
 - Деплой — `rsync -rlpt --checksum --delete` по SSH в `/www/alice/public/` (веб-корень, путь не меняется). Каталог создаётся сам через `--rsync-path="mkdir -p … && rsync"` — без этого на свежем сервере rsync падает с `mkdir failed: No such file or directory`, так как создаёт только последний компонент пути. Пользователь деплоя должен иметь право писать в `/www`. Ключ из `VPS_KEY` кладётся в `~/.ssh/deploy_key` прямо в шаге, хост добавляется через `ssh-keyscan`.
 - `--checksum` здесь обязателен: Hugo пересоздаёт весь `public/` на каждом прогоне, mtime у всех файлов новый, и стандартная проверка «размер + время» гнала бы все 62 МБ заново. Сравнение по контрольным суммам стоит чтения 60 МБ на сервере (пара секунд) и даёт настоящую инкрементальность.
 - Почему rsync, а не SCP: передаются только изменившиеся файлы. Полная заливка 62 МБ занимала ~2.5 минуты каждый деплой, из них 60 МБ — превью картинок, которые почти никогда не меняются. `--delete` заодно выкидывает с сервера файлы, которых больше нет в сборке (SCP этого не умел).
-- **Перед rsync обязателен шаг `Sanity-check build`**: проверяет, что в `public/` есть `index.html`, `index/index.html`, `about/index.html` и больше 100 файлов. Без него пустая или битая сборка вместе с `--delete` выкосила бы прод.
+- **Перед rsync обязателен шаг `Sanity-check build`**: проверяет, что в `public/` есть `index.html` с лендингом, `index/index.html` с перенаправлением, `about/index.html` и больше 100 файлов. Без него пустая или битая сборка вместе с `--delete` выкосила бы прод.
 - Кэш `resources/_gen` через `actions/cache` — иначе Hugo ресайзит все картинки заново на каждом прогоне. Ключ завязан на `HUGO_VERSION` (у разных версий Hugo разная схема имён сгенерированных файлов) и на `hashFiles('assets/images/**')`.
 - Dart Sass в CI не ставится: в проекте и теме нет ни одного `.scss` — шаг убран.
 - **Секреты**: `VPS_HOST`, `VPS_USERNAME`, `VPS_PORT`, `VPS_KEY`.
@@ -94,7 +96,7 @@
 - Темная тема по умолчанию: `--dark: #181818`, `--dark-light: #101010`.
 
 ### Иконок FontAwesome в проекте нет
-Тема подключала kit `kit.fontawesome.com/bf18cd1a66.js`, принадлежащий её автору: на этом домене он отдаёт **403**, иконки не рисовались нигде, а блок соцсетей в шапке занимал 25px пустоты. Блок и скрипт удалены. Контакты выводятся текстом на главной (`layouts/landing/single.html`) из `params.socials`; оттуда же берётся `sameAs` для JSON-LD, поэтому сам список в `config.yaml` нужен. Отдельная страница контактов хранит ссылки в теле `content/contacts.md`. Добавлять иконки — только своим inline-SVG, не внешним kit'ом.
+Тема подключала kit `kit.fontawesome.com/bf18cd1a66.js`, принадлежащий её автору: на этом домене он отдаёт **403**, иконки не рисовались нигде, а блок соцсетей в шапке занимал 25px пустоты. Блок и скрипт удалены. Контакты выводятся текстом на главной (`layouts/index.html`) из `params.socials`; оттуда же берётся `sameAs` для JSON-LD, поэтому сам список в `config.yaml` нужен. Отдельная страница контактов хранит ссылки в теле `content/contacts.md`. Добавлять иконки — только своим inline-SVG, не внешним kit'ом.
 
 ### Полоса с волнами (шапка)
 - Выводится из `layouts/partials/banner.html`, который вызывается в конце `partials/navbar.html` — то есть на всех страницах сразу.
@@ -115,7 +117,7 @@
 ### Hugo config
 - Markdown: `goldmark` с `unsafe: true` (разрешён raw HTML в контенте).
 - Permalinks: `work: ":filename/"`.
-- `bypassWelcomePage: true` — пропуск welcome-страницы, редирект на `/index`.
+- Главная рендерится на `/` через `layouts/index.html`; параметры welcome-страницы темы не используются.
 - `disableRadius: true`, `moveIt: true` — кастомные параметры темы.
 
 ## Architecture Quick Reference
@@ -128,8 +130,7 @@ alice-portfolio/
 │   └── skills/project-overview/SKILL.md   # Подробный обзор проекта (skill)
 ├── config.yaml              # Hugo конфигурация (params, menu, theme settings)
 ├── content/
-│   ├── _index.md            # Welcome page (bypassed)
-│   ├── home.md              # Главная-лендинг (type: landing), url: index
+│   ├── _index.md            # Главная на /; aliases: /index/ для старых ссылок
 │   ├── about.md             # Полное резюме/CV
 │   ├── contacts.md          # Контакты, /contacts/
 │   ├── 404.md
@@ -156,7 +157,7 @@ alice-portfolio/
 │   ├── css/custom.css       # Пустая заглушка поверх @import темы
 │   └── avatar.jpg           # Фото для главной и страницы «обо мне»
 ├── layouts/                 # Оверрайды шаблонов темы (см. «Оверрайды темы»)
-│   ├── landing/single.html  # Главная
+│   ├── index.html           # Главная без перенаправления
 │   ├── nil/single.html      # 404
 │   ├── robots.txt
 │   └── partials/
@@ -195,7 +196,7 @@ Hugo — в PATH, `HUGO_BINARY` или локальном `.tools/hugo/hugo.exe`
 
 | Пункт меню | URL             | Тег      | Колонки (desktop) |
 |------------|-----------------|----------|--------------------|
-| главная    | `/index/`       | —        | —                  |
+| главная    | `/`             | —        | —                  |
 | обо мне    | `/about/`       | —        | —                  |
 | дизайн     | `/tags/design/` | design   | 3                  |
 | живопись   | `/tags/arts/`   | arts     | 3                  |
