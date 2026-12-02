@@ -1,0 +1,17 @@
+{{/* Контакты: портрет слева от текста, на телефоне над ним. */}}
+{{ partial "header.html" . }}
+{{ partial "navbar.html" . }}
+
+<main class="section">
+    <div class="contacts-layout">
+        {{ $photo := (resources.Get "images/brand/contacts-portrait.jpg").Resize "600x webp q85" }}
+        <img class="contacts-photo" src="{{ $photo.RelPermalink }}"
+            width="{{ $photo.Width }}" height="{{ $photo.Height }}"
+            alt="{{ .Site.Params.author }}">
+        <div class="content">
+            {{ .Content }}
+        </div>
+    </div>
+</main>
+
+{{ partial "footer.html" . }}

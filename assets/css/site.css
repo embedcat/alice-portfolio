@@ -261,6 +261,38 @@ section.section {
     padding-top: var(--banner-gap-bottom);
 }
 
+/* ---- Контакты ---- */
+
+.contacts-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+    max-width: 54rem;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+.contacts-photo {
+    width: min(100%, 300px);
+    height: auto;
+}
+
+.contacts-layout .content > h1:first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .contacts-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.4rem;
+    }
+
+    .contacts-photo {
+        justify-self: center;
+    }
+}
+
 /* ---- Главная (layouts/index.html) ---- */
 
 .landing {
