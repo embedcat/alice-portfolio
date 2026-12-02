@@ -4,9 +4,9 @@
         выводились без alt: поисковики не видели картинки, скринридеры молчали.
      3. Превью отдаются в WebP вместо PNG/JPEG — сборка весила 113 МБ,
         из которых почти всё — превью работ.
-     4. Вводный текст раздела получил класс .section-intro (центрирование).
+     4. Вводный текст раздела с классом .section-intro управляется params.showSectionIntros.
      В остальном — копия соответствующего файла из themes/eternity/. */}}
-{{ with .ctx.Content }}
+{{ with and (ne .ctx.Site.Params.showSectionIntros false) .ctx.Content }}
 <div class="center">
     <div class="slide-info">
         <div class="content section-intro">

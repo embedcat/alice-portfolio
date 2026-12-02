@@ -49,6 +49,7 @@ params:
     - work
     - archive
   disableRadius: true
+  showSectionIntros: false # вводные абзацы над галереями разделов
   showImageCaptions: false # подписи из alt по умолчанию; false — скрыть
   # Настройки разделов имеют приоритет; удалите строку для наследования общего значения.
   showImageCaptionsBySection:
