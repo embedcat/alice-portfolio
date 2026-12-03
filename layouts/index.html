@@ -13,7 +13,9 @@
 		<h1 class="landing-name">{{ .Site.Params.author }}</h1>
 		<p class="landing-subtitle">{{ .Site.Params.subtitle }}</p>
 		<div class="landing-text">
-			<img class="landing-photo" src="{{ "avatar.jpg" | absURL }}" width="300"
+			{{ $photo := (resources.Get "images/brand/avatar.jpg").Resize "600x webp q85" }}
+			<img class="landing-photo" src="{{ $photo.RelPermalink }}"
+				width="{{ $photo.Width }}" height="{{ $photo.Height }}"
 				alt="{{ .Site.Params.author }}" />
 			{{ .Content }}
 		</div>
@@ -24,7 +26,7 @@
 
 	<section class="landing-work" aria-labelledby="landing-work-title">
 		<div class="landing-work-grid">
-			{{ range slice "theater" "design" "arts" "graphics" "miniatures" }}
+			{{ range slice "theater" "graphics" "arts" "design" "miniatures" }}
 				{{ with $.Site.GetPage (printf "/tags/%s" .) }}
 					<a class="landing-card" href="{{ .RelPermalink }}">
 						{{ with .Params.cover }}

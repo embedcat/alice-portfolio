@@ -1,5 +1,5 @@
 ---
-cover: /images/arts/arts3-2.jpeg
+cover: /images/arts/arts4-1.png
 weight: 20
 cardtext: Пейзажи, фигуры, анималистика
 title: Живопись

@@ -1,5 +1,5 @@
 ---
-cover: /images/graphics/owl.jpg
+cover: /images/graphics/graphics-animal-postcards.jpg
 weight: 30
 cardtext: Штриховые рисунки
 title: Графика
